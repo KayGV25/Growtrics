@@ -1,0 +1,25 @@
+# Product Requirements
+Build a working backend prototype of an AI chemistry video request service.
+The product must have:
+- a FastAPI backend
+- an API endpoint where a client can request a chemistry concept explanation video
+- an asynchronous video-generation flow
+- a way to list requested videos or jobs
+- a visible status for each requested video or job
+- a way to retrieve or open a completed video explanation artifact 
+- visual content and audio for the explanation, similar to how a normal short educational video would feel
+- a clear backend boundary for job state, generation logic, persistence, and artifacts
+
+The generated explanation can be simple, but it should be coherent, useful, and visibly connected to the learner’s query.
+In-memory persistence is acceptable if the boundary is clean. A simple local file/artifact store is acceptable. Mocked or partly simulated generation is acceptable if the service design makes it clear where real AI/video-generation providers would be plugged in.
+Your goal is not just to generate any video. You should aim to create the best visual explanation you can at the cheapest reasonable cost. We will treat both cost-efficiency and visual quality as success metrics.
+The pipeline should also be reliable. LLMs and generative media tools are non-deterministic, so reliable output requires proper engineering around them. It should not only work for one lucky concept or fail randomly across repeated runs. Design the generation flow so the required concepts can be processed consistently, with understandable failure states, validation checks, retries, fallbacks, guardrails, or other safeguards where appropriate. The goal is not to pretend generation is deterministic, but to engineer the system so video quality remains consistently good despite that non-determinism.
+
+# Required Chemistry Queries
+Your prototype must support these three learner queries end-to-end:
+1. How does the pH scale work?
+2. Why do atoms form covalent bonds?
+3. What is the difference between ionic and covalent bonding?
+These three are the required scope. You do not need to support other subjects or other
+chemistry topics.
+That said, design the backend so it is clear how other STEM topics could be added later.
